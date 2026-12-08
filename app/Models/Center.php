@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
 class Center extends Model
 {
-    use HasFactory;
-
+    //
     public $fillable = [
-        'center_id',
+        'lf_center_id',
         'short_name',
         'pretty_name'
     ];

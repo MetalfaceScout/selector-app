@@ -1,38 +1,11 @@
 <?php
 
-use App\Http\Controllers\PlayerPoolController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\SelectorController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
+Route::inertia('/', 'welcome')->name('home');
 
-Route::get('/', function () {
-    return view('main');
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });
 
-Route::get('/selector', [SelectorController::class,'get'])->name('selector')
-->middleware('auth');
-
-Route::get('/guest', [SelectorController::class, 'getGuest'])->name('guest');
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
-require __DIR__.'/auth.php';
+require __DIR__.'/settings.php';
