@@ -10,12 +10,7 @@ export default function Welcome() {
         <>
             <Head title="Welcome" />
             <div className="flex min-h-screen flex-col items-center justify-center gap-8 bg-background p-6">
-                <div className="text-center">
-                    <h1 className="text-3xl font-semibold">Team Selector</h1>
-                    <p className="mt-2 text-muted-foreground">
-                        Build balanced Space Marines 5 teams.
-                    </p>
-                </div>
+                <h1 className="text-3xl font-semibold">Team Selector</h1>
                 <div className="flex flex-col gap-3 sm:flex-row">
                     {auth.user ? (
                         <Button asChild>

@@ -19,6 +19,7 @@ import { Shuffle, Sparkles, Undo2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { AddPlayerForm } from '@/components/add-player-form';
+import { InfoTip } from '@/components/info-tip';
 import { MainCenterSelect } from '@/components/main-center-select';
 import { MatchmakerSelect } from '@/components/matchmaker-select';
 import { PlayerCard } from '@/components/player-card';
@@ -248,7 +249,13 @@ export default function Selector({
                                 onAddFromLfstats={addLfstatsPlayer}
                             />
                             <div className="flex flex-col gap-2">
-                                <Label htmlFor="gametype">Game type</Label>
+                                <div className="flex items-center">
+                                    <Label htmlFor="gametype">Game type</Label>
+                                    <InfoTip topic="Game type">
+                                        Changing the game type sends every team
+                                        player back to the pool.
+                                    </InfoTip>
+                                </div>
                                 <Select
                                     value={board.gametype}
                                     onValueChange={changeGametype}
@@ -272,10 +279,6 @@ export default function Selector({
                                         )}
                                     </SelectContent>
                                 </Select>
-                                <p className="text-xs text-muted-foreground">
-                                    Changing the game type sends every team
-                                    player back to the pool.
-                                </p>
                             </div>
                             <MatchmakerSelect
                                 value={matchmakeMode}

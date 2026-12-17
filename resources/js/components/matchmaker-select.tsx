@@ -1,3 +1,4 @@
+import { InfoTip } from '@/components/info-tip';
 import { Label } from '@/components/ui/label';
 import {
     Select,
@@ -37,7 +38,10 @@ export function MatchmakerSelect({ value, onChange }: MatchmakerSelectProps) {
 
     return (
         <div className="flex flex-col gap-2">
-            <Label htmlFor="matchmaker">Matchmaker</Label>
+            <div className="flex items-center">
+                <Label htmlFor="matchmaker">Matchmaker</Label>
+                <InfoTip topic="Matchmaker">{selected?.description}</InfoTip>
+            </div>
             <Select
                 value={value}
                 onValueChange={(choice) => {
@@ -61,9 +65,6 @@ export function MatchmakerSelect({ value, onChange }: MatchmakerSelectProps) {
                     ))}
                 </SelectContent>
             </Select>
-            <p className="text-xs text-muted-foreground">
-                {selected?.description}
-            </p>
         </div>
     );
 }

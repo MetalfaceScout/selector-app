@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { InfoTip } from '@/components/info-tip';
 import InputError from '@/components/input-error';
 import { LfstatsMatches } from '@/components/lfstats-matches';
 import { Button } from '@/components/ui/button';
@@ -67,7 +68,13 @@ export function AddPlayerForm({
                 className="flex flex-col gap-2"
                 onSubmit={(event) => void submit(event)}
             >
-                <Label htmlFor="codename">Add player</Label>
+                <div className="flex items-center">
+                    <Label htmlFor="codename">Add player</Label>
+                    <InfoTip topic="Add player">
+                        Pick an lfstats match to bring their ratings, or press
+                        Add for a new player.
+                    </InfoTip>
+                </div>
                 <div className="flex gap-2">
                     <Input
                         id="codename"
@@ -76,15 +83,10 @@ export function AddPlayerForm({
                         autoComplete="off"
                         placeholder="Codename"
                         aria-invalid={error !== undefined}
-                        aria-describedby="codename-help"
                         onChange={(event) => setCodename(event.target.value)}
                     />
                     <Button type="submit">Add</Button>
                 </div>
-                <p id="codename-help" className="text-xs text-muted-foreground">
-                    Pick an lfstats match to bring their ratings, or press Add
-                    for a new player.
-                </p>
                 <InputError message={error} />
             </form>
             <LfstatsMatches

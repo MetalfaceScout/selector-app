@@ -1,3 +1,4 @@
+import { InfoTip } from '@/components/info-tip';
 import { Label } from '@/components/ui/label';
 import {
     Select,
@@ -24,7 +25,15 @@ export function MainCenterSelect({
 }: MainCenterSelectProps) {
     return (
         <div className="flex flex-col gap-2">
-            <Label htmlFor="main-center">Main center</Label>
+            <div className="flex items-center">
+                <Label htmlFor="main-center">Main center</Label>
+                <InfoTip topic="Main center">
+                    Players you add get this center. MVP depends on the arena,
+                    so their lfstats ratings come from games here at each
+                    position they have played here 5 times. Players already on
+                    the board keep their center.
+                </InfoTip>
+            </div>
             <Select
                 value={value === null ? ALL_CENTERS : String(value)}
                 onValueChange={(selected) =>
@@ -43,12 +52,6 @@ export function MainCenterSelect({
                     ))}
                 </SelectContent>
             </Select>
-            <p className="text-xs text-muted-foreground">
-                Players you add get this center. MVP depends on the arena, so
-                their lfstats ratings come from games here at each position they
-                have played here 5 times. Players already on the board keep
-                their center.
-            </p>
         </div>
     );
 }
