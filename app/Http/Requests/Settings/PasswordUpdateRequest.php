@@ -13,13 +13,19 @@ class PasswordUpdateRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
+     * An account made with Google has no current password to check, so it sets its first
+     * one with only the new password; the route's recent confirmation stands in for it.
+     *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
-        return [
-            'current_password' => $this->currentPasswordRules(),
-            'password' => $this->passwordRules(),
-        ];
+        $rules = ['password' => $this->passwordRules()];
+
+        if ($this->user()->hasPassword()) {
+            $rules['current_password'] = $this->currentPasswordRules();
+        }
+
+        return $rules;
     }
 }

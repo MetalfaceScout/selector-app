@@ -2,28 +2,50 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Actions\Lfstats\FetchCenters;
+use App\Models\Center;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Support\Facades\File;
+use Illuminate\Validation\ValidationException;
 
 class CenterSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Seed the centers from lfstats, falling back to the committed list in resources/centers.json.
+     *
+     * Both paths upsert on the Laserforce site code, so seeding again updates
+     * existing centers instead of duplicating them.
      */
-    public function run(): void
+    public function run(FetchCenters $fetchCenters): void
     {
-        // Manually add centers
-        $centers = [
-            ['center_id' => 0, 'short_name' => 'N/A', 'pretty_name' => 'All Centers'],
-            ['center_id' => 17, 'short_name' => 'STG', 'pretty_name' => 'St. George'],
-            ['center_id' => 10, 'short_name' => 'LLT', 'pretty_name' => 'Loveland Lasertag'],
-            ['center_id' => 8, 'short_name' => 'SYC', 'pretty_name' => 'Syracuse'],
-            ['center_id' => 5, 'short_name' => 'BRS', 'pretty_name' => 'Brisbane'],
-            ['center_id' => 7, 'short_name' => 'DET', 'pretty_name' => 'Detroit'],
-        ];
+        if (config('services.lfstats.seed_remote')) {
+            try {
+                $fetchCenters->handle();
 
-        foreach ($centers as $center) {
-            \App\Models\Center::create($center);
+                return;
+            } catch (ConnectionException|RequestException|ValidationException $exception) {
+                $this->command?->warn("Could not fetch centers from lfstats ({$exception->getMessage()}). Seeding from resources/centers.json instead.");
+            }
         }
+
+        $this->seedFromLocalList();
+    }
+
+    /**
+     * Upsert every center in the committed list.
+     */
+    private function seedFromLocalList(): void
+    {
+        $centers = collect(File::json(resource_path('centers.json')))
+            ->map(fn (array $center): array => [
+                'lf_center_id' => $center['slug'],
+                'pretty_name' => $center['name'],
+                'short_name' => $center['short_name'],
+            ])
+            ->all();
+
+        Center::upsert($centers, uniqueBy: ['lf_center_id'], update: ['pretty_name', 'short_name']);
     }
 }

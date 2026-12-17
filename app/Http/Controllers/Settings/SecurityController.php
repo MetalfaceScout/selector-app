@@ -38,6 +38,8 @@ class SecurityController extends Controller
                     ->all()
                 : [],
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
+            'hasPassword' => $request->user()->hasPassword(),
+            'googleConnected' => $request->user()->google_id !== null,
         ];
 
         if (Features::canManageTwoFactorAuthentication()) {
@@ -51,15 +53,17 @@ class SecurityController extends Controller
     }
 
     /**
-     * Update the user's password.
+     * Update the user's password, or set the first one for an account made with Google.
      */
     public function update(PasswordUpdateRequest $request): RedirectResponse
     {
+        $message = $request->user()->hasPassword() ? __('Password updated.') : __('Password set.');
+
         $request->user()->update([
             'password' => $request->password,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('Password updated.')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => $message]);
 
         return back();
     }

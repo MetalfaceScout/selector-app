@@ -8,15 +8,18 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
 #[Signature('app:lfstats-sync-centers')]
-#[Description('Syncronize stored centers with Lfstats')]
+#[Description('Fetch and update stored centers with Lfstats')]
 class LfstatsSyncCenters extends Command
 {
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(FetchCenters $fetchCenters): int
     {
-        $fetcher = new FetchCenters();
-        $fetcher->fetch();
+        $count = $fetchCenters->handle();
+
+        $this->info("Fetched {$count} from lfstats");
+
+        return self::SUCCESS;
     }
 }

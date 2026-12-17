@@ -5,6 +5,7 @@ namespace Tests\Feature\Auth;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class PasswordConfirmationTest extends TestCase
@@ -21,6 +22,23 @@ class PasswordConfirmationTest extends TestCase
 
         $response->assertInertia(fn (Assert $page) => $page
             ->component('auth/confirm-password'),
+        );
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    #[TestWith([[], true, false])]
+    #[TestWith([['password' => null, 'google_id' => 'google-123'], false, true])]
+    public function test_confirm_password_screen_offers_what_the_user_can_confirm_with(array $attributes, bool $hasPassword, bool $googleConnected): void
+    {
+        $user = User::factory()->create($attributes);
+
+        $response = $this->actingAs($user)->get(route('password.confirm'));
+
+        $response->assertInertia(fn (Assert $page) => $page
+            ->where('hasPassword', $hasPassword)
+            ->where('googleConnected', $googleConnected),
         );
     }
 

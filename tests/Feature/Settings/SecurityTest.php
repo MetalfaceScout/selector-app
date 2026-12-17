@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Inertia\Testing\AssertableInertia as Assert;
 use Laravel\Fortify\Features;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class SecurityTest extends TestCase
@@ -84,6 +85,7 @@ class SecurityTest extends TestCase
 
         $response = $this
             ->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
             ->from(route('security.edit'))
             ->put(route('user-password.update'), [
                 'current_password' => 'password',
@@ -104,6 +106,7 @@ class SecurityTest extends TestCase
 
         $response = $this
             ->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
             ->from(route('security.edit'))
             ->put(route('user-password.update'), [
                 'current_password' => 'wrong-password',
@@ -114,5 +117,58 @@ class SecurityTest extends TestCase
         $response
             ->assertSessionHasErrors('current_password')
             ->assertRedirect(route('security.edit'));
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    #[TestWith([[], true, false])]
+    #[TestWith([['password' => null, 'google_id' => 'google-123'], false, true])]
+    public function test_security_page_says_how_the_user_logs_in(array $attributes, bool $hasPassword, bool $googleConnected): void
+    {
+        $user = User::factory()->create($attributes);
+
+        $this->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
+            ->get(route('security.edit'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('hasPassword', $hasPassword)
+                ->where('googleConnected', $googleConnected),
+            );
+    }
+
+    public function test_an_account_without_a_password_can_set_one(): void
+    {
+        $user = User::factory()->create(['password' => null, 'google_id' => 'google-123']);
+
+        $response = $this
+            ->actingAs($user)
+            ->withSession(['auth.password_confirmed_at' => time()])
+            ->from(route('security.edit'))
+            ->put(route('user-password.update'), [
+                'password' => 'new-password',
+                'password_confirmation' => 'new-password',
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('security.edit'));
+
+        $this->assertTrue(Hash::check('new-password', $user->refresh()->password));
+    }
+
+    public function test_changing_the_password_needs_a_recent_confirmation(): void
+    {
+        $user = User::factory()->create(['password' => null, 'google_id' => 'google-123']);
+
+        $response = $this
+            ->actingAs($user)
+            ->put(route('user-password.update'), [
+                'password' => 'new-password',
+                'password_confirmation' => 'new-password',
+            ]);
+
+        $response->assertRedirect(route('password.confirm'));
+        $this->assertNull($user->refresh()->password);
     }
 }

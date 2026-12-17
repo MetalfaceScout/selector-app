@@ -7,6 +7,9 @@ import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/security';
+import DeleteUser from '@/components/delete-user';
+import type { Props as ManageGoogleProps } from '@/components/manage-google';
+import ManageGoogle from '@/components/manage-google';
 import type { Props as ManagePasskeysProps } from '@/components/manage-passkeys';
 import ManagePasskeys from '@/components/manage-passkeys';
 import type { Props as ManageTwoFactorProps } from '@/components/manage-two-factor';
@@ -15,7 +18,9 @@ import ManageTwoFactor from '@/components/manage-two-factor';
 // oxfmt-ignore
 type Props = {
     passwordRules: string;
-} & ManagePasskeysProps &
+    hasPassword: boolean;
+} & ManageGoogleProps &
+    ManagePasskeysProps &
     ManageTwoFactorProps;
 
 export default function Security(props: Props) {
@@ -24,16 +29,26 @@ export default function Security(props: Props) {
 
     return (
         <>
-            <Head title="Security settings" />
+            <Head title="Account settings" />
 
-            <h1 className="sr-only">Security settings</h1>
+            <h1 className="sr-only">Account settings</h1>
+
+            <ManageGoogle googleConnected={props.googleConnected} />
 
             <div className="space-y-6">
-                <Heading
-                    variant="small"
-                    title="Update password"
-                    description="Ensure your account is using a long, random password to stay secure"
-                />
+                {props.hasPassword ? (
+                    <Heading
+                        variant="small"
+                        title="Update password"
+                        description="Ensure your account is using a long, random password to stay secure"
+                    />
+                ) : (
+                    <Heading
+                        variant="small"
+                        title="Set a password"
+                        description="Add a password to also log in with your email, for example on a device where Google sign-in isn't available"
+                    />
+                )}
 
                 <Form
                     {...SecurityController.update.form()}
@@ -59,22 +74,26 @@ export default function Security(props: Props) {
                 >
                     {({ errors, processing }) => (
                         <>
-                            <div className="grid gap-2">
-                                <Label htmlFor="current_password">
-                                    Current password
-                                </Label>
+                            {props.hasPassword && (
+                                <div className="grid gap-2">
+                                    <Label htmlFor="current_password">
+                                        Current password
+                                    </Label>
 
-                                <PasswordInput
-                                    id="current_password"
-                                    ref={currentPasswordInput}
-                                    name="current_password"
-                                    className="mt-1 block w-full"
-                                    autoComplete="current-password"
-                                    placeholder="Current password"
-                                />
+                                    <PasswordInput
+                                        id="current_password"
+                                        ref={currentPasswordInput}
+                                        name="current_password"
+                                        className="mt-1 block w-full"
+                                        autoComplete="current-password"
+                                        placeholder="Current password"
+                                    />
 
-                                <InputError message={errors.current_password} />
-                            </div>
+                                    <InputError
+                                        message={errors.current_password}
+                                    />
+                                </div>
+                            )}
 
                             <div className="grid gap-2">
                                 <Label htmlFor="password">New password</Label>
@@ -134,6 +153,8 @@ export default function Security(props: Props) {
                 canManagePasskeys={props.canManagePasskeys}
                 passkeys={props.passkeys}
             />
+
+            <DeleteUser />
         </>
     );
 }
@@ -141,7 +162,7 @@ export default function Security(props: Props) {
 Security.layout = {
     breadcrumbs: [
         {
-            title: 'Security settings',
+            title: 'Account settings',
             href: edit(),
         },
     ],

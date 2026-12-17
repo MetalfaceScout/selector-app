@@ -17,8 +17,10 @@ function Toaster({ ...props }: ToasterProps) {
                     '--normal-bg': 'var(--popover)',
                     '--normal-text': 'var(--popover-foreground)',
                     '--normal-border': 'var(--border)',
+                    '--width': '22.25rem',
                 } as React.CSSProperties
             }
+            toastOptions={{ style: { fontSize: '0.8125rem' } }}
             {...props}
         />
     );

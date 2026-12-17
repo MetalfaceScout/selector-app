@@ -14,10 +14,9 @@ return new class extends Migration
         Schema::create('centers', function (Blueprint $table) {
             $table->id();
             $table->string('lf_center_id')->unique();
-            $table->timestamps();
-            $table->string('short_name');
+            $table->string('short_name')->nullable();
             $table->string('pretty_name');
-            $table->index('lf_center_id');
+            $table->timestamps();
         });
     }
 

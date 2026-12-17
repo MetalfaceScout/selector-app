@@ -35,6 +35,12 @@ return [
         ],
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
+    ],
+
     'lfstats' => [
         'url' => env('LFSTATS_URL', 'https://lfstats.com'),
         'seed_remote' => env('LFSTATS_SEED_REMOTE', true),

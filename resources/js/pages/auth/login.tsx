@@ -7,10 +7,13 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { redirect } from '@/routes/google';
 import { register } from '@/routes';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
+import GoogleButton from '@/components/google-button';
 import PasskeyVerify from '@/components/passkey-verify';
+import TextSeparator from '@/components/text-separator';
 
 type Props = {
     status?: string;
@@ -22,7 +25,14 @@ export default function Login({ status, canResetPassword }: Props) {
         <>
             <Head title="Log in" />
 
-            <PasskeyVerify />
+            <div className="grid gap-3">
+                <GoogleButton href={redirect.url()}>
+                    Continue with Google
+                </GoogleButton>
+                <PasskeyVerify separator={null} />
+            </div>
+
+            <TextSeparator>Or continue with email</TextSeparator>
 
             <Form
                 {...store.form()}
@@ -39,7 +49,6 @@ export default function Login({ status, canResetPassword }: Props) {
                                     type="email"
                                     name="email"
                                     required
-                                    autoFocus
                                     tabIndex={1}
                                     autoComplete="email"
                                     placeholder="email@example.com"
@@ -113,5 +122,5 @@ export default function Login({ status, canResetPassword }: Props) {
 
 Login.layout = {
     title: 'Log in to your account',
-    description: 'Enter your email and password below to log in',
+    description: 'Continue with Google, or log in with your email below',
 };

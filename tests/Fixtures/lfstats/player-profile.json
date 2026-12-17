@@ -1,0 +1,85 @@
+{
+    "ipl_id": "#Wyv3rn1",
+    "member_id": "1-1-99999",
+    "callsign": "Wyvern",
+    "previous_callsigns": [
+        "Drake"
+    ],
+    "home_center": {
+        "slug": "1-1",
+        "name": "Brisbane"
+    },
+    "games_played": 1780,
+    "last_played": "2026-12-14",
+    "game_type": "sm5",
+    "overall": {
+        "games": 1780,
+        "win_rate": 0.5370786516853933,
+        "avg_mvp": 18.661959550561786,
+        "avg_score": 7214.217415730337,
+        "avg_accuracy": 0.8112758426966268,
+        "avg_hit_diff": 1.6570314606741554
+    },
+    "by_position": [
+        {
+            "position": "commander",
+            "games": 258,
+            "win_rate": 0.4728682170542636,
+            "avg_mvp": 17.8274069767442,
+            "avg_score": 11531.34496124031,
+            "avg_accuracy": 0.7903875968992248,
+            "avg_hit_diff": 1.147406976744187
+        },
+        {
+            "position": "heavy",
+            "games": 291,
+            "win_rate": 0.5463917525773195,
+            "avg_mvp": 18.746948453608248,
+            "avg_score": 8644.591065292096,
+            "avg_accuracy": 0.8700824742268042,
+            "avg_hit_diff": 1.1743951890034365
+        },
+        {
+            "position": "scout",
+            "games": 614,
+            "win_rate": 0.4788273615635179,
+            "avg_mvp": 19.275936482084667,
+            "avg_score": 7946.473941368078,
+            "avg_accuracy": 0.7646074918566776,
+            "avg_hit_diff": 1.7521205211726387
+        },
+        {
+            "position": "ammo",
+            "games": 361,
+            "win_rate": 0.6565096952908587,
+            "avg_mvp": 18.022808864265922,
+            "avg_score": 4643.3324099722995,
+            "avg_accuracy": 0.7873407202216064,
+            "avg_hit_diff": 1.787036011080332
+        },
+        {
+            "position": "medic",
+            "games": 256,
+            "win_rate": 0.5625,
+            "avg_mvp": 18.835140625,
+            "avg_score": 3106.5078125,
+            "avg_accuracy": 0.9111640624999997,
+            "avg_hit_diff": 2.3078671875000007
+        }
+    ],
+    "rating": {
+        "rank": 19,
+        "of": 178,
+        "rating": 0.8682633308202833,
+        "standard_error": 0.10187576112460535,
+        "rating_group": 3,
+        "games_played": 563,
+        "wins": 308,
+        "losses": 255,
+        "draws": 0,
+        "window_start": "2024-12-16",
+        "window_end": "2026-12-16",
+        "model_version": "2026.08"
+    },
+    "web_url": "https://lfstats.com/players/Wyv3rn1"
+}

@@ -8,6 +8,10 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
+     *
+     * `center_id` is the center whose games an lfstats rating comes from. NULL means all
+     * centers, as with `players.center_id`; a typed estimate (games 0) has no games, so it is
+     * always NULL.
      */
     public function up(): void
     {
@@ -17,7 +21,8 @@ return new class extends Migration
             $table->string('position');
             $table->float('avg_mvp');
             $table->float('avg_accuracy')->nullable();
-            $table->unsignedInteger('games_played')->default(0);
+            $table->unsignedInteger('games')->default(0);
+            $table->foreignId('center_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamps();
             $table->unique(['player_id', 'position']);
         });

@@ -1,11 +1,14 @@
 import { Form, Head } from '@inertiajs/react';
+import GoogleButton from '@/components/google-button';
 import InputError from '@/components/input-error';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
+import TextSeparator from '@/components/text-separator';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { redirect } from '@/routes/google';
 import { login } from '@/routes';
 import { store } from '@/routes/register';
 
@@ -17,6 +20,13 @@ export default function Register({ passwordRules }: Props) {
     return (
         <>
             <Head title="Register" />
+
+            <GoogleButton href={redirect.url()}>
+                Continue with Google
+            </GoogleButton>
+
+            <TextSeparator>Or sign up with email</TextSeparator>
+
             <Form
                 {...store.form()}
                 resetOnSuccess={['password', 'password_confirmation']}
@@ -32,7 +42,6 @@ export default function Register({ passwordRules }: Props) {
                                     id="name"
                                     type="text"
                                     required
-                                    autoFocus
                                     tabIndex={1}
                                     autoComplete="name"
                                     name="name"
@@ -116,5 +125,5 @@ export default function Register({ passwordRules }: Props) {
 
 Register.layout = {
     title: 'Create an account',
-    description: 'Enter your details below to create your account',
+    description: 'Continue with Google, or enter your details below',
 };

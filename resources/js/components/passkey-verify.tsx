@@ -4,8 +4,9 @@ import { usePasskeyVerify } from '@laravel/passkeys/react';
 import { KeyRound } from 'lucide-react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/ui/spinner';
+import TextSeparator from '@/components/text-separator';
+import { selector } from '@/routes';
 
 type Props = {
     routes?: {
@@ -14,7 +15,8 @@ type Props = {
     };
     label?: string;
     loadingLabel?: string;
-    separator?: string;
+    /** The label under the button; null leaves the separator out, for a page that draws its own. */
+    separator?: string | null;
 };
 
 export default function PasskeyVerify({
@@ -31,7 +33,7 @@ export default function PasskeyVerify({
             },
         }),
         onSuccess: (response) => {
-            router.visit(response.redirect ?? '/dashboard');
+            router.visit(response.redirect ?? selector.url());
         },
     });
 
@@ -59,16 +61,11 @@ export default function PasskeyVerify({
                 )}
             </div>
 
-            <div className="relative my-6">
-                <div className="absolute inset-0 flex items-center">
-                    <Separator className="w-full" />
-                </div>
-                <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">
-                        {separator ?? 'Or continue with email'}
-                    </span>
-                </div>
-            </div>
+            {separator !== null && (
+                <TextSeparator>
+                    {separator ?? 'Or continue with email'}
+                </TextSeparator>
+            )}
         </>
     );
 }
