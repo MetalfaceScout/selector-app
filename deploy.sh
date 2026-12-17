@@ -33,6 +33,7 @@ main() {
     cd "$(dirname "$(realpath "$0")")"
 
     [[ -f .env ]] || fail "there is no .env in $PWD. Copy .env.example to .env and fill it in first."
+    check_tools
 
     step "Fetching $(git rev-parse --abbrev-ref HEAD) from GitHub"
     git fetch --quiet origin
@@ -105,6 +106,21 @@ main() {
     check_site
 
     printf '\n\033[32mDeployed %s.\033[0m\n' "$(git log -1 --format='%h %s')"
+}
+
+# Fails before the site goes down if a tool the deploy needs is missing or too old.
+check_tools() {
+    local tool
+    for tool in git php composer npm curl; do
+        command -v "$tool" >/dev/null || fail "$tool is not installed, or not on $(id -un)'s PATH."
+    done
+
+    # Ubuntu's apt npm (9.2) can't read the lockfile's override that swaps Vite for Vite+.
+    local npm_version
+    npm_version=$(npm --version)
+    if ((${npm_version%%.*} < 10)); then
+        fail "npm $npm_version is too old to read package-lock.json. Install a newer one with: sudo npm install -g npm@11"
+    fi
 }
 
 # Asks nginx on this machine for the home page at APP_URL. Laravel's /up health route
