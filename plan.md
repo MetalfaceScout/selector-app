@@ -48,10 +48,10 @@ Livewire app is on `main`.
 - **Changing a player's center** does not re-rate them until they are refreshed; the editor says
   so. Refreshing automatically after the change is possible.
 
-- **Mid-size screens:** since everything was scaled up by 25% for touchscreens, the three-column
-  board needs about 1,440px for itself. With the sidebar closed (the default at sign-in) a 1600px
-  screen has that; with it open, only a 1920px screen does. Narrower screens get the stacked
-  layout, where the teams sit below the fold. Waiting on which screen the app runs on before
+- **Mid-size screens:** since everything is drawn 12.5% larger for touchscreens, the three-column
+  board needs a browser window at least 1,380px wide with the sidebar closed (the default at
+  sign-in), or 1,600px with it open. Narrower windows get the stacked layout, where the teams sit
+  below the fold. Waiting on which screen the app runs on before
   designing a layout for that size.
 - **Browser check:** Phases 5 and 6 and the main center have only been tested by the test suites,
   not clicked through in a browser.
@@ -89,6 +89,6 @@ Livewire app is on `main`.
 | lfstats player list cache                   | `FetchPlayerAverages`                                                 | 24 hours                            |
 | Wait after a failed lfstats download        | same                                                                  | 5 minutes                           |
 | lfstats lookups per user                    | `lfstats` rate limiter in `AppServiceProvider`                        | 30 a minute                         |
-| Size of everything                          | `html` font size in `resources/css/app.css`                           | 125%                                |
-| Room the three-column board needs           | `@6xl:` on the grid in `resources/js/pages/selector.tsx`              | 72rem (1,440px at 125%)             |
+| Size of everything                          | `html` font size in `resources/css/app.css`                           | 112.5%                              |
+| Room the three-column board needs           | `@6xl:` on the grid in `resources/js/pages/selector.tsx`              | 72rem (1,296px at 112.5%)           |
 | Press before a touch starts a drag          | `TouchSensor` delay in `resources/js/pages/selector.tsx`              | 100 ms (8px of movement cancels it) |

@@ -134,12 +134,12 @@
 
 @layer base {
     /*
-     * The app is run from a touchscreen, so everything is drawn 25% larger.
+     * The app is run from a touchscreen, so everything is drawn 12.5% larger.
      * Tailwind sizes text, spacing and icons in rem, which follow this value.
      * A percentage keeps any font size the user set in their browser.
      */
     html {
-        font-size: 125%;
+        font-size: 112.5%;
     }
 
     * {

@@ -298,7 +298,8 @@ export default function Selector({
                             </p>
                         </section>
 
-                        <div className="flex flex-col gap-4">
+                        {/* Stacked in one column, the bench goes above the pool, so the pool sits right above the teams and drags between them stay short. */}
+                        <div className="flex flex-col-reverse gap-4 @6xl:flex-col">
                             <PlayerZone
                                 title="Player Pool"
                                 zone={PLAYER_POOL}

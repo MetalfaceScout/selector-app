@@ -22,13 +22,14 @@ export function InfoTip({ topic, children }: InfoTipProps) {
     return (
         <Popover>
             <PopoverTrigger asChild>
-                {/* A full-size tap target, pulled in by negative margins so the label row stays short. */}
+                {/* A full-size tap target. Negative vertical margins keep the label row short; the left
+                    margin keeps its hover background clear of the label text. */}
                 <Button
                     type="button"
                     variant="ghost"
                     size="icon"
                     aria-label={`About ${topic}`}
-                    className="-my-2.5 -ml-1 text-muted-foreground data-[state=open]:text-foreground"
+                    className="-my-2.5 ml-1 text-muted-foreground data-[state=open]:text-foreground"
                 >
                     <Info />
                 </Button>
