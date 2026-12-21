@@ -246,9 +246,15 @@ export function usePlayerActions(
 
     /**
      * Delete a player. Their match lock ends with them, as on the server, and
-     * comes back if the delete fails.
+     * comes back if the delete fails. `players` is the board as the editor saw
+     * it.
      */
-    async function deletePlayer(player: Player): Promise<void> {
+    async function deletePlayer(
+        players: Player[],
+        player: Player,
+    ): Promise<void> {
+        const after = unlockMatch(players, player.id);
+
         setBoard((board) => ({
             ...board,
             players: unlockMatch(board.players, player.id).filter(
@@ -262,17 +268,10 @@ export function usePlayerActions(
             setBoard((board) => {
                 const restored = restorePlayer(board, player);
 
-                return player.match_lock === null
-                    ? restored
-                    : {
-                          ...restored,
-                          players: lockMatch(
-                              restored.players,
-                              player.id,
-                              player.match_lock.partner_id,
-                              player.match_lock.modifier,
-                          ),
-                      };
+                return {
+                    ...restored,
+                    players: revertMatchLocks(restored.players, players, after),
+                };
             });
             toast.error(`Couldn't delete ${player.codename}.`);
         }

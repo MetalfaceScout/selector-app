@@ -459,7 +459,7 @@ export default function Selector({
                 onRefresh={refreshPlayer}
                 onDelete={(player) => {
                     setEditingPlayerId(null);
-                    void deletePlayer(player);
+                    void deletePlayer(board.players, player);
                 }}
                 onClose={() => setEditingPlayerId(null)}
             />

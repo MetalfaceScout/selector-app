@@ -20,7 +20,8 @@ export type MatchLockBadge = {
 
 /**
  * Lock two players to face each other, the way the server does: both name
- * each other, and a lock either of them had with someone else ends.
+ * each other, their own position locks are cleared, and a lock either of them
+ * had with someone else ends.
  */
 export function lockMatch<TPlayer extends Player>(
     players: TPlayer[],
@@ -47,6 +48,7 @@ export function lockMatch<TPlayer extends Player>(
         if (player.id === playerId) {
             return {
                 ...player,
+                modifier: null,
                 match_lock: { partner_id: partnerId, modifier },
             };
         }
@@ -54,6 +56,7 @@ export function lockMatch<TPlayer extends Player>(
         if (player.id === partnerId) {
             return {
                 ...player,
+                modifier: null,
                 match_lock: { partner_id: playerId, modifier },
             };
         }
@@ -83,28 +86,35 @@ export function unlockMatch<TPlayer extends Player>(
 
 /**
  * Undo a failed lock change: every player whose lock it changed gets their
- * old lock back, and any other change made meanwhile survives.
+ * old lock back, with the position lock it cleared, and any other change made
+ * meanwhile survives.
  */
 export function revertMatchLocks<TPlayer extends Player>(
     players: TPlayer[],
     before: Player[],
     after: Player[],
 ): TPlayer[] {
-    const changed = new Map(
-        before
-            .filter(
-                (player) =>
-                    after.find((other) => other.id === player.id)
-                        ?.match_lock !== player.match_lock,
-            )
-            .map((player) => [player.id, player.match_lock]),
-    );
+    return players.map((player) => {
+        const original = before.find((other) => other.id === player.id);
+        const changed = after.find((other) => other.id === player.id);
 
-    return players.map((player) =>
-        changed.has(player.id)
-            ? { ...player, match_lock: changed.get(player.id) ?? null }
-            : player,
-    );
+        if (
+            original === undefined ||
+            changed === undefined ||
+            original.match_lock === changed.match_lock
+        ) {
+            return player;
+        }
+
+        return {
+            ...player,
+            match_lock: original.match_lock,
+            modifier:
+                original.modifier === changed.modifier
+                    ? player.modifier
+                    : original.modifier,
+        };
+    });
 }
 
 /**

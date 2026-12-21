@@ -187,6 +187,11 @@ export function PlayerEditor({
                                                 )?.value ?? null,
                                         })
                                     }
+                                    disabled={
+                                        matchPartner(players, player) !==
+                                            undefined &&
+                                        player.modifier === null
+                                    }
                                 >
                                     <SelectTrigger
                                         id="position-lock"

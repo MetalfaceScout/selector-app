@@ -116,8 +116,8 @@ class Player extends Model
 
     /**
      * Lock this player and the partner to face each other in every matchmade game, at
-     * positions the modifier allows when one is given. Both rows name each other, and a
-     * lock either of them had with someone else ends.
+     * positions the modifier allows when one is given. Both rows name each other, their
+     * own position locks are cleared, and a lock either of them had with someone else ends.
      */
     public function lockMatchWith(Player $partner, ?PositionLock $modifier): void
     {
@@ -130,8 +130,8 @@ class Player extends Model
                 $partner->unlockMatch();
             }
 
-            $this->update(['match_partner_id' => $partner->id, 'match_modifier' => $modifier]);
-            $partner->update(['match_partner_id' => $this->id, 'match_modifier' => $modifier]);
+            $this->update(['match_partner_id' => $partner->id, 'match_modifier' => $modifier, 'modifier' => null]);
+            $partner->update(['match_partner_id' => $this->id, 'match_modifier' => $modifier, 'modifier' => null]);
         });
     }
 

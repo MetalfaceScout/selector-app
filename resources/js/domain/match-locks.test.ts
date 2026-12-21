@@ -60,6 +60,22 @@ describe('lockMatch', () => {
             2: { partner_id: 1, modifier: 'medic' },
         });
     });
+
+    it('clears both players’ own position locks and nobody else’s', () => {
+        const players = [
+            makePlayer(1, { modifier: 'commander' }),
+            makePlayer(2, { modifier: 'medic' }),
+            makePlayer(3, { modifier: 'scout' }),
+        ];
+
+        const locked = lockMatch(players, 1, 2, null);
+
+        expect(locked.map((player) => player.modifier)).toEqual([
+            null,
+            null,
+            'scout',
+        ]);
+    });
 });
 
 describe('unlockMatch', () => {
@@ -96,6 +112,43 @@ describe('revertMatchLocks', () => {
 
         expect(locksOf(reverted)).toEqual(locksOf(before));
         expect(reverted[2].vip).toBe(true);
+    });
+
+    it('puts back the position locks a failed lock cleared, keeping one set meanwhile', () => {
+        const before = [
+            makePlayer(1, { match_lock: { partner_id: 2, modifier: null } }),
+            makePlayer(2, { match_lock: { partner_id: 1, modifier: null } }),
+            makePlayer(3, { modifier: 'medic' }),
+        ];
+        const after = lockMatch(before, 1, 3, null);
+        const editedMeanwhile = after.map((player): Player =>
+            player.id === 2 ? { ...player, modifier: 'scout' } : player,
+        );
+
+        const reverted = revertMatchLocks(editedMeanwhile, before, after);
+
+        expect(locksOf(reverted)).toEqual(locksOf(before));
+        expect(reverted.map((player) => player.modifier)).toEqual([
+            null,
+            'scout',
+            'medic',
+        ]);
+    });
+
+    it('restores a lock a failed delete ended without clearing position locks', () => {
+        const before = [
+            makePlayer(1, {
+                modifier: 'commander',
+                match_lock: { partner_id: 2, modifier: null },
+            }),
+            makePlayer(2, {
+                modifier: '3hit',
+                match_lock: { partner_id: 1, modifier: null },
+            }),
+        ];
+        const after = unlockMatch(before, 1);
+
+        expect(revertMatchLocks(after, before, after)).toEqual(before);
     });
 });
 

@@ -23,7 +23,9 @@ function PlayerCardContent({
     sessionGames,
     matchLock,
 }: PlayerCardProps) {
-    const lock = findPositionLock(player.modifier);
+    const matchModifier =
+        matchLock === undefined ? null : (player.match_lock?.modifier ?? null);
+    const lock = findPositionLock(matchModifier ?? player.modifier);
     const rating =
         position === undefined
             ? undefined

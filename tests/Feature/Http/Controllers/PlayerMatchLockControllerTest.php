@@ -59,6 +59,21 @@ class PlayerMatchLockControllerTest extends TestCase
         $this->assertDatabaseHas('players', ['id' => $partner->id, 'match_partner_id' => $player->id, 'match_modifier' => null]);
     }
 
+    public function test_a_match_lock_clears_both_players_own_position_locks(): void
+    {
+        $player = Player::factory()->locked(PositionLock::Commander)->create();
+        $partner = Player::factory()->for($player->user)->locked(PositionLock::Medic)->create();
+
+        $response = $this->actingAs($player->user)->putJson(route('players.match-lock.update', $player), [
+            'partner_id' => $partner->id,
+            'modifier' => null,
+        ]);
+
+        $response->assertNoContent();
+        $this->assertDatabaseHas('players', ['id' => $player->id, 'match_partner_id' => $partner->id, 'modifier' => null]);
+        $this->assertDatabaseHas('players', ['id' => $partner->id, 'match_partner_id' => $player->id, 'modifier' => null]);
+    }
+
     public function test_a_new_partner_frees_the_old_one(): void
     {
         $player = Player::factory()->create();
