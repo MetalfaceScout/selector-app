@@ -2,31 +2,32 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\LineupHistoryResource;
+use App\Http\Resources\PlayerResource;
+use App\Models\Center;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Auth;
-use App\Models\User;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class SelectorController extends Controller
 {
-    // Returns the view with all required data.
-    public function get(Request $request){
+    /**
+     * Show the team selector with the signed-in user's players and the centers they can pick.
+     */
+    public function __invoke(Request $request): Response
+    {
+        $user = $request->user();
 
-        return view('selector');
-    }
-
-    public function getGuest(Request $request) {
-        $user = User::create([
-            'name' => 'Guest ' . Str::random(5),
-            'email' => Str::random(10) . '@example.com',
-            'password' => bcrypt(Str::random(16)),
-            'temp' => true,
-            'gametype' => 'sm5-6v6',
+        return Inertia::render('selector', [
+            'players' => PlayerResource::collection(
+                $user->players()->with('positions')->orderBy('id')->get(),
+            ),
+            'gametype' => $user->gametype,
+            'mainCenterId' => $user->center_id,
+            'matchmakeMode' => $user->matchmake_mode,
+            // Centers are saved in lfstats' busiest-first order, so id order is that order.
+            'centers' => Center::query()->orderBy('id')->get(['id', 'pretty_name', 'short_name']),
+            'history' => new LineupHistoryResource($user),
         ]);
-
-        Auth::login($user);
-
-        return view('selector');
     }
-
 }

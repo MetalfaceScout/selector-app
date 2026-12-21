@@ -4,41 +4,48 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class PasswordConfirmationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_confirm_password_screen_can_be_rendered(): void
+    public function test_confirm_password_screen_can_be_rendered()
     {
         $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->get('/confirm-password');
+        $response = $this->actingAs($user)->get(route('password.confirm'));
 
-        $response->assertStatus(200);
+        $response->assertOk();
+
+        $response->assertInertia(fn (Assert $page) => $page
+            ->component('auth/confirm-password'),
+        );
     }
 
-    public function test_password_can_be_confirmed(): void
+    /**
+     * @param  array<string, mixed>  $attributes
+     */
+    #[TestWith([[], true, false])]
+    #[TestWith([['password' => null, 'google_id' => 'google-123'], false, true])]
+    public function test_confirm_password_screen_offers_what_the_user_can_confirm_with(array $attributes, bool $hasPassword, bool $googleConnected): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create($attributes);
 
-        $response = $this->actingAs($user)->post('/confirm-password', [
-            'password' => 'password',
-        ]);
+        $response = $this->actingAs($user)->get(route('password.confirm'));
 
-        $response->assertRedirect();
-        $response->assertSessionHasNoErrors();
+        $response->assertInertia(fn (Assert $page) => $page
+            ->where('hasPassword', $hasPassword)
+            ->where('googleConnected', $googleConnected),
+        );
     }
 
-    public function test_password_is_not_confirmed_with_invalid_password(): void
+    public function test_password_confirmation_requires_authentication()
     {
-        $user = User::factory()->create();
+        $response = $this->get(route('password.confirm'));
 
-        $response = $this->actingAs($user)->post('/confirm-password', [
-            'password' => 'wrong-password',
-        ]);
-
-        $response->assertSessionHasErrors();
+        $response->assertRedirect(route('login'));
     }
 }

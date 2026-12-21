@@ -2,27 +2,32 @@
 
 namespace App\Http\Requests;
 
+use App\Position;
+use App\PositionLock;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdatePlayerRequest extends FormRequest
 {
     /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return false;
-    }
-
-    /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * Every field is optional because the client sends only what changed. A
+     * rating of null means "unrated"; 0 is a real rating.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
+        $positions = array_map(fn (Position $position): string => $position->value, Position::cases());
+
         return [
-            //
+            'modifier' => ['sometimes', 'nullable', Rule::enum(PositionLock::class)],
+            'vip' => ['sometimes', 'boolean:strict'],
+            'center_id' => ['sometimes', 'nullable', 'integer', Rule::exists('centers', 'id')],
+            'ratings' => ['sometimes', 'array:'.implode(',', $positions)],
+            'ratings.*' => ['nullable', 'numeric', 'min:0', 'max:99'],
         ];
     }
 }

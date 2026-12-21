@@ -1,0 +1,12 @@
+{
+    "sm5-6v6": {
+        "label": "SM5 6v6",
+        "teams": ["red", "blue"],
+        "slots": ["commander", "heavy", "scout", "scout", "ammo", "medic"]
+    },
+    "sm5-5v5": {
+        "label": "SM5 5v5",
+        "teams": ["red", "blue"],
+        "slots": ["commander", "heavy", "scout", "ammo", "medic"]
+    }
+}

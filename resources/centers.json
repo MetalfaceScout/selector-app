@@ -1,0 +1,117 @@
+[
+    {
+        "slug": "4-19",
+        "name": "Loveland",
+        "short_name": "LLT"
+    },
+    {
+        "slug": "1-1",
+        "name": "Brisbane",
+        "short_name": "BRI"
+    },
+    {
+        "slug": "4-3",
+        "name": "Lasertag of Carmichael",
+        "short_name": "LTC"
+    },
+    {
+        "slug": "4-23",
+        "name": "Syracuse",
+        "short_name": "SYR"
+    },
+    {
+        "slug": "4-2",
+        "name": "St George",
+        "short_name": "STG"
+    },
+    {
+        "slug": "3-3",
+        "name": "Auckland Wairau",
+        "short_name": "AKL"
+    },
+    {
+        "slug": "4-43",
+        "name": "Invasion",
+        "short_name": "INV"
+    },
+    {
+        "slug": "4-6",
+        "name": "Detroit",
+        "short_name": "DET"
+    },
+    {
+        "slug": "21-8",
+        "name": "PowerLaser Stuttgart",
+        "short_name": "PLS"
+    },
+    {
+        "slug": "20-7",
+        "name": "Lasergame Říčany",
+        "short_name": "RIC"
+    },
+    {
+        "slug": "21-70",
+        "name": "LaserTag Darmstadt",
+        "short_name": "LSVD"
+    },
+    {
+        "slug": "1-58",
+        "name": "Wollongong Revolution",
+        "short_name": "WREV"
+    },
+    {
+        "slug": "4-999",
+        "name": "Lasertag of Santa Rosa",
+        "short_name": "SNTRSA"
+    },
+    {
+        "slug": "7-999",
+        "name": "LaserZone Yorkshire",
+        "short_name": "LZYS"
+    },
+    {
+        "slug": "3-7",
+        "name": "Auckland Game Over",
+        "short_name": "AKLGO"
+    },
+    {
+        "slug": "7-13",
+        "name": "Cheltanham",
+        "short_name": "CHE"
+    },
+    {
+        "slug": "7-2",
+        "name": "Peterborough",
+        "short_name": "PTB"
+    },
+    {
+        "slug": "1-64",
+        "name": "Sydney Underworld",
+        "short_name": "SYD"
+    },
+    {
+        "slug": "7-8",
+        "name": "Huddersfield",
+        "short_name": "HDR"
+    },
+    {
+        "slug": "7-20",
+        "name": "Leeds",
+        "short_name": "LDS"
+    },
+    {
+        "slug": "4-80",
+        "name": "Lost Worlds",
+        "short_name": "LSTW"
+    },
+    {
+        "slug": "4-12",
+        "name": "Atlantis Laser Tag",
+        "short_name": "ATL"
+    },
+    {
+        "slug": "20-18",
+        "name": "Lasergame Beroun",
+        "short_name": "BER"
+    }
+]

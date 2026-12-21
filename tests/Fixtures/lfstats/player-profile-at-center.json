@@ -1,0 +1,75 @@
+{
+    "ipl_id": "#Wyv3rn1",
+    "member_id": "1-1-99999",
+    "callsign": "Wyvern",
+    "previous_callsigns": ["Drake"],
+    "home_center": {
+        "slug": "1-1",
+        "name": "Brisbane"
+    },
+    "games_played": 1780,
+    "last_played": "2026-12-14",
+    "game_type": "sm5",
+    "center": "4-19",
+    "overall": {
+        "games": 412,
+        "win_rate": 0.5631,
+        "avg_mvp": 20.41,
+        "avg_score": 7690.2,
+        "avg_accuracy": 0.8237,
+        "avg_hit_diff": 1.81
+    },
+    "by_position": [
+        {
+            "position": "commander",
+            "games": 120,
+            "win_rate": 0.55,
+            "avg_mvp": 21.5,
+            "avg_score": 7600.0,
+            "avg_accuracy": 0.81,
+            "avg_hit_diff": 1.5
+        },
+        {
+            "position": "heavy",
+            "games": 4,
+            "win_rate": 0.55,
+            "avg_mvp": 25.0,
+            "avg_score": 7600.0,
+            "avg_accuracy": 0.7,
+            "avg_hit_diff": 1.5
+        },
+        {
+            "position": "scout",
+            "games": 283,
+            "win_rate": 0.55,
+            "avg_mvp": 20.1,
+            "avg_score": 7600.0,
+            "avg_accuracy": 0.78,
+            "avg_hit_diff": 1.5
+        },
+        {
+            "position": "medic",
+            "games": 5,
+            "win_rate": 0.55,
+            "avg_mvp": 22.2,
+            "avg_score": 7600.0,
+            "avg_accuracy": 0.88,
+            "avg_hit_diff": 1.5
+        }
+    ],
+    "rating": {
+        "rank": 19,
+        "of": 178,
+        "rating": 0.8682633308202833,
+        "standard_error": 0.10187576112460535,
+        "rating_group": 3,
+        "games_played": 563,
+        "wins": 308,
+        "losses": 255,
+        "draws": 0,
+        "window_start": "2024-12-16",
+        "window_end": "2026-12-16",
+        "model_version": "2026.08"
+    },
+    "web_url": "https://lfstats.com/players/Wyv3rn1"
+}
