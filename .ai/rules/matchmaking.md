@@ -3,6 +3,7 @@ paths:
   - app/Enums/**
   - app/Position.php
   - resources/js/domain/**
+  - resources/js/predictor/**
   - resources/js/pages/selector*
   - resources/sm5-formats.json
 ---
@@ -71,3 +72,14 @@ special case.
 It takes players, gametype, mode and a seeded RNG, and returns placements. No database
 access, no side effects, fully unit-testable over many seeded runs. Do not reimplement it
 in PHP — the server never computes placements.
+
+## The win predictor
+
+`app:predictor-update` trains it in Node (`resources/js/predictor/train.ts`) so that training and
+the board rate players with the same `ratings.ts`. The model is one weight per position, saved to
+`storage/app/private/predictor/model.json` and not committed, because the server retrains itself.
+
+- Rate players only from games before the one being predicted.
+- There is no side advantage: lfstats' team colours do not map to our red and blue.
+- A new model replaces the old one only if it beats the summed MVP on the newest 15% of games.
+- Node runs these files directly: value imports need their `.ts` extension and no `@/` alias.

@@ -1,5 +1,11 @@
 import type { Player, Position } from '@/types';
 
+/** The parts of a player that ratings are worked out from. */
+export type RatedPlayer = Pick<
+    Player,
+    'avg_mvp' | 'games_played' | 'positions'
+>;
+
 /**
  * The population mean MVP at each position (see .ai/rules/matchmaking.md).
  */
@@ -40,7 +46,7 @@ function shrink(average: number, games: number, prior: number): number {
  * is taken at face value: the operator's judgement is the whole estimate.
  */
 export function positionRating(
-    player: Player,
+    player: RatedPlayer,
     position: Position,
 ): number | null {
     const rating = player.positions.find(
@@ -65,7 +71,7 @@ export function positionRating(
  * played. Otherwise from how far their position ratings sit from each
  * position's prior. A player with no ratings at all is taken as average.
  */
-export function playerForm(player: Player): number {
+export function playerForm(player: RatedPlayer): number {
     if (player.avg_mvp !== null) {
         return (
             shrink(player.avg_mvp, player.games_played, OVERALL_PRIOR) -
@@ -94,7 +100,7 @@ export function playerForm(player: Player): number {
  * position, or, unrated there, the position's prior moved by their form.
  * A regular who has never commanded still counts as a strong player.
  */
-export function balanceRating(player: Player, position: Position): number {
+export function balanceRating(player: RatedPlayer, position: Position): number {
     return (
         positionRating(player, position) ??
         positionPriors[position] + playerForm(player)

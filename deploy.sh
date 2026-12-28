@@ -105,6 +105,10 @@ main() {
     step "Checking the site answers"
     check_site
 
+    if [[ ! -d storage/app/private/lfstats/games ]]; then
+        printf '\nThe win predictor has no games to learn from yet. To copy yours here, run this on\nyour own machine: ./push-games.sh you@this-server\n'
+    fi
+
     printf '\n\033[32mDeployed %s.\033[0m\n' "$(git log -1 --format='%h %s')"
 }
 

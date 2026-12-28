@@ -38,6 +38,8 @@ LLM clients. Everything this app needs is on the public routes.
 | Center list | `GET /api/centers` | `{data: [{slug, name, short_name, city, country, sm5_games, laserball_games, legacy_sm5_games, last_played}]}`, busiest first, 23 rows |
 | Player lookup (bulk) | `GET /api/players/averages` | Every player in lfstats, about 1,300 rows and 880 KB. **It has no center filter**: `?center=` is silently ignored |
 | One player's profile | `GET /api/players/{iplId}` | IPL id with or without `#`. Never a callsign. `404` if unknown |
+| SM5 game list | `GET /api/games` | Pass explicit dates: without them it covers only the last 10 days. No paging; every game since 2019 is one 2.8 MB response. Excluded games are left out |
+| One game's results | `GET /api/games/{slug}/stats` | **Teams are listed winner first**, so never use team order as a feature. Guests have a null `ipl_id` |
 | Global rating (optional) | `GET /api/rankings?limit=&offset=` | SM5 only, about 175 ranked players. Possible input for `competitive` mode |
 
 Always pass `game_type=sm5` explicitly. Laserball (`lb`) has no positions, MVP or rating, and is
@@ -94,7 +96,10 @@ returns `previous_callsigns`) and can collide. So:
 The API is official, but it is still someone else's server:
 
 - Fetch only on explicit user action, through the artisan sync command or the seeder. Do not
-  fetch per request or on a tight schedule.
+  fetch per request or on a tight schedule. The one scheduled job is the weekly
+  `app:predictor-update`.
+- Download games in bulk only through `app:lfstats-download-games`: one request a second, and
+  only games not already saved in `storage/app/private/lfstats`.
 - Cache `/api/players/averages` in Laravel's cache (for example `Cache::remember`, around 24h).
   lfstats sends no cache headers, so the cache is entirely ours. Search the cached copy locally.
   Never re-download the whole list to look up one name.
